@@ -1,9 +1,5 @@
 # Computação Gráfica
 
-A seguir está uma explicação **estruturada, técnica e didática**, adequada para ser utilizada diretamente (ou com mínima adaptação) no `README.md` do seu projeto. O texto está alinhado com os **conceitos formais de Computação Gráfica** normalmente cobrados em disciplinas de CG.
-
----
-
 # 📐 Projeto de Modelagem e Composição de Sólidos 3D
 
 Este projeto implementa a **modelagem geométrica**, **transformação espacial** e **composição de cenas** de sólidos tridimensionais utilizando Python e `matplotlib`, respeitando os conceitos fundamentais de Computação Gráfica.
