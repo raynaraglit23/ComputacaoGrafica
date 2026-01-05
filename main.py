@@ -63,8 +63,19 @@ def unir_objetos(objetos):
 
 scene = Scene()
 
-vertices_scene, triangulos_scene = unir_objetos(scene.objetos)
+# 1️⃣ Objetos individuais
+cores = ['lightblue', 'lightgreen', 'lightcoral']
+nomes = ['Cubo', 'Toro', 'Cano']
 
+for (obj, cor, nome) in zip(scene.objetos, cores, nomes):
+    verts, tris = obj
+    plotar(verts, tris, cor)
+    plt.title(nome)
+    plt.show()
+
+# 2️⃣ Cena composta
+vertices_scene, triangulos_scene = unir_objetos(scene.objetos)
 plotar(vertices_scene, triangulos_scene, cor='pink')
+plt.title('Cena Composta')
 plt.show()
 
