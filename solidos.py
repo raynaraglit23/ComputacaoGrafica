@@ -171,92 +171,92 @@ class Toro:
 
         return vertices, triangulos
 
-import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-import numpy as np
+# import matplotlib.pyplot as plt
+# from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+# import numpy as np
 
-def plotar_solido(vertices, triangulos, cor='orange'):
-    vertices = np.array(vertices)
+# def plotar_solido(vertices, triangulos, cor='orange'):
+#     vertices = np.array(vertices)
 
-    fig = plt.figure(figsize=(7, 7))
-    ax = fig.add_subplot(111, projection='3d')
+#     fig = plt.figure(figsize=(7, 7))
+#     ax = fig.add_subplot(111, projection='3d')
 
-    # Construção das faces triangulares
-    faces = [[vertices[i] for i in tri] for tri in triangulos]
+#     # Construção das faces triangulares
+#     faces = [[vertices[i] for i in tri] for tri in triangulos]
 
-    mesh = Poly3DCollection(
-        faces,
-        facecolors=cor,
-        edgecolors='black',
-        linewidths=0.3,
-        alpha=0.9
-    )
+#     mesh = Poly3DCollection(
+#         faces,
+#         facecolors=cor,
+#         edgecolors='black',
+#         linewidths=0.3,
+#         alpha=0.9
+#     )
 
-    ax.add_collection3d(mesh)
+#     ax.add_collection3d(mesh)
 
-    # --- AJUSTE CORRETO DOS LIMITES (crítico) ---
-    x, y, z = vertices[:, 0], vertices[:, 1], vertices[:, 2]
+#     # --- AJUSTE CORRETO DOS LIMITES (crítico) ---
+#     x, y, z = vertices[:, 0], vertices[:, 1], vertices[:, 2]
 
-    max_range = np.array([
-        x.max() - x.min(),
-        y.max() - y.min(),
-        z.max() - z.min()
-    ]).max() / 2.0
+#     max_range = np.array([
+#         x.max() - x.min(),
+#         y.max() - y.min(),
+#         z.max() - z.min()
+#     ]).max() / 2.0
 
-    mid_x = (x.max() + x.min()) / 2.0
-    mid_y = (y.max() + y.min()) / 2.0
-    mid_z = (z.max() + z.min()) / 2.0
+#     mid_x = (x.max() + x.min()) / 2.0
+#     mid_y = (y.max() + y.min()) / 2.0
+#     mid_z = (z.max() + z.min()) / 2.0
 
-    ax.set_xlim(mid_x - max_range, mid_x + max_range)
-    ax.set_ylim(mid_y - max_range, mid_y + max_range)
-    ax.set_zlim(mid_z - max_range, mid_z + max_range)
+#     ax.set_xlim(mid_x - max_range, mid_x + max_range)
+#     ax.set_ylim(mid_y - max_range, mid_y + max_range)
+#     ax.set_zlim(mid_z - max_range, mid_z + max_range)
 
-    # Aspect ratio REALMENTE correto
-    ax.set_box_aspect([1, 1, 1])
+#     # Aspect ratio REALMENTE correto
+#     ax.set_box_aspect([1, 1, 1])
 
-    ax.set_xlabel('X')
-    ax.set_ylabel('Y')
-    ax.set_zlabel('Z')
+#     ax.set_xlabel('X')
+#     ax.set_ylabel('Y')
+#     ax.set_zlabel('Z')
 
-    plt.tight_layout()
-    plt.show()
+#     plt.tight_layout()
+#     plt.show()
 
-lado = 1
-cubo = Cubo(lado)
+# lado = 1
+# cubo = Cubo(lado)
 
-vertices = cubo.vertices
-triangulos = cubo.triangulos
+# vertices = cubo.vertices
+# triangulos = cubo.triangulos
 
-plotar_solido(cubo.vertices, cubo.triangulos, cor='lightblue')
-toro = Toro(
-    R=6,
-    r=3,
-    n_u=50,
-    n_v=25
-)
+# plotar_solido(cubo.vertices, cubo.triangulos, cor='lightblue')
+# toro = Toro(
+#     R=6,
+#     r=3,
+#     n_u=50,
+#     n_v=25
+# )
 
-plotar_solido(toro.vertices, toro.triangulos, cor='lightgreen')
+# plotar_solido(toro.vertices, toro.triangulos, cor='lightgreen')
 
-P0 = [0, 0, 0]
-P1 = [4, 4, 2]
+# P0 = [0, 0, 0]
+# P1 = [4, 4, 2]
 
-T0 = [4, 0, 0]
-T1 = [0, 4, 0]
+# T0 = [4, 0, 0]
+# T1 = [0, 4, 0]
 
-raio = 0.6
-espessura = 0.15
+# raio = 0.6
+# espessura = 0.15
 
-cano = CanoCurvadoHermite(
-    P0, P1, T0, T1,
-    raio, espessura,
-    n_curva=25,
-    n_secao=20
-)
+# cano = CanoCurvadoHermite(
+#     P0, P1, T0, T1,
+#     raio, espessura,
+#     n_curva=25,
+#     n_secao=20
+# )
 
-plotar_solido(cano.vertices, cano.triangulos, cor='lightcoral')
+# plotar_solido(cano.vertices, cano.triangulos, cor='lightcoral')
 
-plotar_solido(
-    cano.vertices,
-    cano.triangulos,
-    cor='lightcoral'
-)
+# plotar_solido(
+#     cano.vertices,
+#     cano.triangulos,
+#     cor='lightcoral'
+# )
